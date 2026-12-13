@@ -7,13 +7,13 @@ specific, absurd, already-finished little disaster: a named second
 person or a countable consequence does the work, and the final tag
 settles the account instead of pleading.
 
-Version 1 of five prepared variants; the last version is the final.
+Version 2 of five prepared variants; the last version is the final.
 """
 
 import os
 import sys
 
-ENTRY = 'I paid for 30 minutes of parking, got blocked in for 50, and the attendant refunded me $4 for "winning the extra time."'
+ENTRY = 'My sister said, "Just hold my place for one song." I have been in this conga line through 14 songs and a divorce announcement.'
 
 # Stock excuses this entry deliberately avoids: the premise has to be
 # specific enough that only this narrator could have lived it.
