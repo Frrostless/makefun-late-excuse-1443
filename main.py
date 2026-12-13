@@ -7,13 +7,15 @@ specific, absurd, already-finished little disaster: a named second
 person or a countable consequence does the work, and the final tag
 settles the account instead of pleading.
 
-Version 4 of five prepared variants; the last version is the final.
+Version 5 of five prepared variants; this version is the final pick:
+a politeness trap with a named neighbor, her own words, and a tag
+that reveals the whole ride was never even necessary.
 """
 
 import os
 import sys
 
-ENTRY = "I watered 11 plants in 6 minutes, then spent 30 minutes apologizing to the one plastic fern I'd been watering since March."
+ENTRY = 'I held the elevator for Mrs. Alvarez, who then held it for six neighbors and said, "We\'re all going up together now." I live on floor 2.'
 
 # Stock excuses this entry deliberately avoids: the premise has to be
 # specific enough that only this narrator could have lived it.
