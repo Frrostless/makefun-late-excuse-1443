@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""One-line excuse for being late, repair version 2.
+"""One-line excuse for being late, repair version 3.
 
 Writes exactly one deadpan excuse line to entry.txt in the output
 directory ($MAKEFUN_OUTPUT_DIR, default /output).
 
-A relative's small quoted request ratchets into a state the
-narrator cannot politely leave: one song becomes a whole conga
-line, and the line keeps collecting other people's news. Fourteen
-songs is the countable cost; the announcement is proof the trap
-has its own social calendar now.
+A message sent to the wrong person creates an obligation the
+narrator has to serve in person: the landlord's one-word reply
+turns a texting slip into a boiler inspection. Thirty-five
+minutes is the countable sentence, and the quoted reply proves
+the landlord had been waiting for exactly this mistake.
 """
 
 import os
 import sys
 
-ENTRY = 'My sister said, "Just hold my place for one song." I have been in this conga line through 14 songs and a divorce announcement.'
+ENTRY = 'I sent "I\'m outside" to my landlord instead of you; he replied "Finally" and I had to inspect a boiler for 35 minutes.'
 
 STOCK_PHRASES = (
     "alarm didn't go off",
@@ -62,9 +62,9 @@ def check_punctuation(line):
     return line
 
 
-def check_quoted_voice(line):
-    """A second voice, quoted verbatim, anchors the premise."""
-    assert line.count('"') >= 2, "excuse needs a quoted voice"
+def check_two_voices(line):
+    """Both messages are quoted: the slip and the reply."""
+    assert line.count('"') >= 4, "excuse needs both quoted messages"
     return line
 
 
@@ -74,7 +74,7 @@ def validate(line):
     check_length(line)
     check_not_stock(line)
     check_punctuation(line)
-    check_quoted_voice(line)
+    check_two_voices(line)
     return line
 
 
