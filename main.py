@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""One-line excuse for being late, repair version 4.
+"""One-line excuse for being late, repair version 5 (final).
 
 Writes exactly one deadpan excuse line to entry.txt in the output
 directory ($MAKEFUN_OUTPUT_DIR, default /output).
 
-The consequence has already happened and can be counted: eleven
-plants watered fast, then half an hour spent apologising to the
-one that was never alive. Efficiency first, dignity second: the
-six-minute sprint makes the thirty-minute apology the real delay,
-and March dates how long the narrator had been fooled.
+The final pick: a politeness trap with a named neighbor, her own
+words, six more neighbors, and a tag that reveals the whole ride
+was never even necessary. One held door becomes a group outing
+the narrator cannot leave without becoming the villain, and the
+last short sentence settles the account against the narrator.
 """
 
 import os
 import sys
 
-ENTRY = "I watered 11 plants in 6 minutes, then spent 30 minutes apologizing to the one plastic fern I'd been watering since March."
+ENTRY = 'I held the elevator for Mrs. Alvarez, who then held it for six neighbors and said, "We\'re all going up together now." I live on floor 2.'
 
 STOCK_PHRASES = (
     "alarm didn't go off",
@@ -62,10 +62,10 @@ def check_punctuation(line):
     return line
 
 
-def check_countable(line):
-    """Plants and minutes are counted, not waved at."""
-    digits = [char for char in line if char.isdigit()]
-    assert len(digits) >= 4, "excuse needs countable details"
+def check_named_voice(line):
+    """A named second person speaks in her own words."""
+    assert "Mrs." in line, "excuse needs a named neighbor"
+    assert line.count('"') >= 2, "excuse needs her quoted words"
     return line
 
 
@@ -75,7 +75,7 @@ def validate(line):
     check_length(line)
     check_not_stock(line)
     check_punctuation(line)
-    check_countable(line)
+    check_named_voice(line)
     return line
 
 
