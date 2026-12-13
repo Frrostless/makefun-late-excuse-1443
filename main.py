@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""One-line excuse for being late, repair version 3.
+"""One-line excuse for being late, repair version 4.
 
 Writes exactly one deadpan excuse line to entry.txt in the output
 directory ($MAKEFUN_OUTPUT_DIR, default /output).
 
-A message sent to the wrong person creates an obligation the
-narrator has to serve in person: the landlord's one-word reply
-turns a texting slip into a boiler inspection. Thirty-five
-minutes is the countable sentence, and the quoted reply proves
-the landlord had been waiting for exactly this mistake.
+The consequence has already happened and can be counted: eleven
+plants watered fast, then half an hour spent apologising to the
+one that was never alive. Efficiency first, dignity second: the
+six-minute sprint makes the thirty-minute apology the real delay,
+and March dates how long the narrator had been fooled.
 """
 
 import os
 import sys
 
-ENTRY = 'I sent "I\'m outside" to my landlord instead of you; he replied "Finally" and I had to inspect a boiler for 35 minutes.'
+ENTRY = "I watered 11 plants in 6 minutes, then spent 30 minutes apologizing to the one plastic fern I'd been watering since March."
 
 STOCK_PHRASES = (
     "alarm didn't go off",
@@ -62,9 +62,10 @@ def check_punctuation(line):
     return line
 
 
-def check_two_voices(line):
-    """Both messages are quoted: the slip and the reply."""
-    assert line.count('"') >= 4, "excuse needs both quoted messages"
+def check_countable(line):
+    """Plants and minutes are counted, not waved at."""
+    digits = [char for char in line if char.isdigit()]
+    assert len(digits) >= 4, "excuse needs countable details"
     return line
 
 
@@ -74,7 +75,7 @@ def validate(line):
     check_length(line)
     check_not_stock(line)
     check_punctuation(line)
-    check_two_voices(line)
+    check_countable(line)
     return line
 
 
