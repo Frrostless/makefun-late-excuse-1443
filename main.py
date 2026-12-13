@@ -7,13 +7,13 @@ specific, absurd, already-finished little disaster: a named second
 person or a countable consequence does the work, and the final tag
 settles the account instead of pleading.
 
-Version 3 of five prepared variants; the last version is the final.
+Version 4 of five prepared variants; the last version is the final.
 """
 
 import os
 import sys
 
-ENTRY = 'I sent "I\'m outside" to my landlord instead of you; he replied "Finally" and I had to inspect a boiler for 35 minutes.'
+ENTRY = "I watered 11 plants in 6 minutes, then spent 30 minutes apologizing to the one plastic fern I'd been watering since March."
 
 # Stock excuses this entry deliberately avoids: the premise has to be
 # specific enough that only this narrator could have lived it.
