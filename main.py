@@ -1,24 +1,20 @@
 #!/usr/bin/env python3
-"""One-line excuse for being late.
+"""One-line excuse for being late, repair version 1.
 
 Writes exactly one deadpan excuse line to entry.txt in the output
-directory ($MAKEFUN_OUTPUT_DIR, default /output). The line is a
-specific, absurd, already-finished little disaster: a named second
-person or a countable consequence does the work, and the final tag
-settles the account instead of pleading.
+directory ($MAKEFUN_OUTPUT_DIR, default /output).
 
-Version 5 of five prepared variants; this version is the final pick:
-a politeness trap with a named neighbor, her own words, and a tag
-that reveals the whole ride was never even necessary.
+This variant settles its account in numbers: paid minutes, blocked
+minutes, and a small refund that turns the delay into a win. The
+attendant's quoted verdict is the tag; nobody pleads, the receipt
+does the apologising, and coming out ahead is the confession.
 """
 
 import os
 import sys
 
-ENTRY = 'I held the elevator for Mrs. Alvarez, who then held it for six neighbors and said, "We\'re all going up together now." I live on floor 2.'
+ENTRY = 'I paid for 30 minutes of parking, got blocked in for 50, and the attendant refunded me $4 for "winning the extra time."'
 
-# Stock excuses this entry deliberately avoids: the premise has to be
-# specific enough that only this narrator could have lived it.
 STOCK_PHRASES = (
     "alarm didn't go off",
     "stuck in traffic",
@@ -37,7 +33,7 @@ def entry_bytes(line):
 
 
 def check_single_line(line):
-    """The bounty wants one line: no embedded line breaks, ever."""
+    """The bounty wants one line: no embedded line breaks."""
     assert "\n" not in line, "entry must be a single line"
     assert "\r" not in line, "entry must be a single line"
     assert line == line.strip(), "entry must not have padding"
@@ -65,12 +61,20 @@ def check_punctuation(line):
     return line
 
 
+def check_countable(line):
+    """The delay must be countable, not a vague shrug."""
+    digits = [char for char in line if char.isdigit()]
+    assert len(digits) >= 3, "excuse needs countable details"
+    return line
+
+
 def validate(line):
     """Run every entry check and return the line unchanged."""
     check_single_line(line)
     check_length(line)
     check_not_stock(line)
     check_punctuation(line)
+    check_countable(line)
     return line
 
 
